@@ -1,5 +1,10 @@
 # Change log
 
+## 9.1.1
+
+- Updated `FACTORY_DEFAULT_NODE_VERSION` from `26.13.1` to `26.14.0`.
+  Addressed in [#1678](https://github.com/cypress-io/cypress-docker-images/pull/1678).
+
 ## 9.1.0
 
 - Updated Debian `BASE_IMAGE` from `debian:13.7-slim` to `debian:13.8-slim`

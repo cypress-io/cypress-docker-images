@@ -352,6 +352,12 @@ jobs:
 # each with an env file in factory/maintenance
 maintenance-majors: &maintenance-majors ['15']
 
+# Push jobs for cypress/factory, base, browsers and included.
+# Follow the instructions in the CONTRIBUTING document for alternate versions and change "master" to a
+# feature branch such as <cypress-version>-node-<node.js version>-publish if publishing an alternate (non-primary) version.
+# renovate[bot] is not authorized for the docker-push context
+push-filter: &push-filter 'pipeline.git.branch == "master" and not (pipeline.event.github.sender.login == "renovate[bot]")'
+
 workflows:
   test:
     jobs:
@@ -446,15 +452,7 @@ workflows:
           name: 'Push Factory Image'
           target: factory
           context: test-runner:docker-push
-          filters:
-            branches:
-              only:
-                # Only branches matching the below regex filters will run
-                # Follow the instructions in the CONTRIBUTING document for alternate versions and
-                # change to a feature branch such as <cypress-version>-node-<node.js version>-publish
-                # if publishing an alternate (non-primary) version
-                # This job must run because the base, browsers and included jobs depend on it
-                - master
+          filters: *push-filter
           requires:
             - factory
             - factory-arm
@@ -464,13 +462,7 @@ workflows:
           name: 'Push Base Image'
           target: base
           context: test-runner:docker-push
-          filters:
-            branches:
-              only:
-                # Only branches matching the below regex filters will run
-                # Change to a feature branch such as <cypress-version>-node-<node.js version>-publish
-                # if publishing an alternate version
-                - master
+          filters: *push-filter
           requires:
             - 'Push Factory Image'
             - base
@@ -479,13 +471,7 @@ workflows:
           name: 'Push Browser Image'
           target: browsers
           context: test-runner:docker-push
-          filters:
-            branches:
-              only:
-                # Only branches matching the below regex filters will run
-                # Change to a feature branch such as <cypress-version>-node-<node.js version>-publish
-                # if publishing an alternate version
-                - master
+          filters: *push-filter
           requires:
             - 'Push Factory Image'
             - browsers
@@ -494,13 +480,7 @@ workflows:
           target: included
           name: 'Push Included Image'
           context: test-runner:docker-push
-          filters:
-            branches:
-              only:
-                # Only branches matching the below regex filters will run
-                # Change to a feature branch such as <cypress-version>-node-<node.js version>-publish
-                # if publishing an alternate version
-                - master
+          filters: *push-filter
           requires:
             - 'Push Factory Image'
             - included
@@ -531,11 +511,8 @@ workflows:
             parameters:
               major: *maintenance-majors
           context: test-runner:docker-push
-          filters:
-            branches:
-              only:
-                # Only branches matching the below regex filters will run
-                - master
+          # renovate[bot] is not authorized for the docker-push context
+          filters: pipeline.git.branch == "master" and not (pipeline.event.github.sender.login == "renovate[bot]")
           requires:
             - check-included-<< matrix.major >>-versions
             - test-included-<< matrix.major >>-chrome

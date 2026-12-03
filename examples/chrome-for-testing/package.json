@@ -9,7 +9,7 @@
   },
   "private": true,
   "devDependencies": {
-    "@puppeteer/browsers": "^3.2.7",
+    "@puppeteer/browsers": "^3.3.0",
     "cypress": "^16.5.0"
   },
   "allowScripts": {

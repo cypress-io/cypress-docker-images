@@ -9,6 +9,7 @@
 - Firefox
 - geckodriver
 - Edge
+- ffmpeg
 - Cypress
 
 ## Tags
@@ -129,6 +130,16 @@ Example: `EDGE_VERSION='156.0.4314.50-1'`
 [Edge versions](https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/)
 
 This browser is currently available only for the `Linux/amd64` platform.
+
+### INSTALL_FFMPEG
+
+Whether to install [ffmpeg](https://ffmpeg.org/), which Cypress uses to record videos when [`video`](https://on.cypress.io/configuration#Videos) is enabled. Set the `ARG` variable to `'true'` to install it. If it is unset or an empty string, ffmpeg is not installed. Any other value fails the build.
+
+Example: `INSTALL_FFMPEG='true'`
+
+The image installs the `ffmpeg` package from the Debian release of `BASE_IMAGE`, so the version is the one that Debian release ships. It includes the `libx264` H.264 encoder that Cypress needs, and is available for both `Linux/amd64` and `Linux/arm64` platforms. `cypress/browsers` and `cypress/included` images include it.
+
+Cypress releases that no longer bundle ffmpeg record videos only when an ffmpeg with `libx264` is on the `PATH` or at the location given by the `FFMPEG_PATH` environment variable. Without one, they run tests without recording videos and print a warning.
 
 ## Usage
 

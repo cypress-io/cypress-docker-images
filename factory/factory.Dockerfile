@@ -124,6 +124,12 @@ ONBUILD RUN node /opt/installScripts/geckodriver/install-geckodriver-version.js 
 
 # ONBUILD RUN node /opt/installScripts/webkit/install-webkit-version.js ${WEBKIT_VERSION}
 
+# Install ffmpeg: optional
+# Cypress uses it to record videos
+ONBUILD ARG INSTALL_FFMPEG
+
+ONBUILD RUN node /opt/installScripts/ffmpeg/install-ffmpeg.js ${INSTALL_FFMPEG}
+
 # Install Cypress: optional
 ONBUILD ARG CYPRESS_VERSION
 

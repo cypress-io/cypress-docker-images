@@ -1,5 +1,10 @@
 # Change log
 
+## 9.2.0
+
+- Added the `INSTALL_FFMPEG` build argument, which installs Debian's `ffmpeg` package (including the `libx264` encoder) for recording videos with Cypress.
+  `cypress/browsers` and `cypress/included` images are built with `INSTALL_FFMPEG='true'`.
+
 ## 9.1.1
 
 - Updated `FACTORY_DEFAULT_NODE_VERSION` from `26.13.1` to `26.14.0`.

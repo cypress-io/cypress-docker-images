@@ -136,6 +136,7 @@ services:
         CHROME_VERSION: ${CHROME_VERSION}
         FIREFOX_VERSION: ${FIREFOX_VERSION}
         GECKODRIVER_VERSION: ${GECKODRIVER_VERSION}
+        INSTALL_FFMPEG: ${INSTALL_FFMPEG:-}
         EDGE_VERSION: ${EDGE_VERSION}
         BASE_TEST_IMAGE: cypress/factory:${FACTORY_VERSION}
       dockerfile: included.Dockerfile

@@ -153,6 +153,19 @@ jobs:
             echo "Version ${ACTUAL_VERSION} confirmed"
           working_directory: factory/test-project
       - run:
+          # The ffmpeg version is determined by BASE_IMAGE and its online package sources
+          # We check that ffmpeg is installed with the libx264 encoder Cypress records videos with
+          name: check ffmpeg
+          command: |
+            if [ "${INSTALL_FFMPEG}" = "true" ]; then
+              docker compose run --rm test-factory-all-included sh -c "ffmpeg -hide_banner -encoders | grep ' libx264 '"
+              ACTUAL_VERSION=$(docker compose run --rm test-factory-all-included sh -c "ffmpeg -hide_banner -version | head -n 1")
+              echo "Version ${ACTUAL_VERSION} confirmed"
+            else
+              echo "INSTALL_FFMPEG not set, skipping ffmpeg check"
+            fi
+          working_directory: factory/test-project
+      - run:
           # The git version is determined by BASE_IMAGE and its online package sources
           # We check that git is installed and report its version
           # There is no check for a certain version of git

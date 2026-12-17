@@ -1,5 +1,10 @@
 # Change log
 
+## 9.1.3
+
+- Updated `FACTORY_DEFAULT_NODE_VERSION` from `26.15.0` to `26.15.1`.
+  Addressed in [#1700](https://github.com/cypress-io/cypress-docker-images/pull/1700).
+
 ## 9.1.2
 
 - Updated `FACTORY_DEFAULT_NODE_VERSION` from `26.14.0` to `26.15.0`.
